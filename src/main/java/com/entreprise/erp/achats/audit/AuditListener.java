@@ -1,7 +1,7 @@
 package com.entreprise.erp.achats.audit;
 
-import com.entreprise.erp.achats.entity.JournalAudit;
-import com.entreprise.erp.achats.repository.AuditRepository;
+import com.entreprise.erp.achats.audit.entity.JournalAudit;
+import com.entreprise.erp.achats.audit.repository.AuditRepository;
 import jakarta.ejb.EJB;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;

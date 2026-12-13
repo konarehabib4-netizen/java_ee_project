@@ -1,6 +1,6 @@
 package com.entreprise.erp.achats.audit;
 
-import com.entreprise.erp.achats.entity.Utilisateur;
+import com.entreprise.erp.achats.utilisateur.entity.Utilisateur;
 import java.io.Serializable;
 
 public class AuditEvent implements Serializable {

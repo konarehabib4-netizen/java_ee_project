@@ -1,0 +1,91 @@
+package com.entreprise.erp.achats.validation.dto;
+
+import com.entreprise.erp.achats.commun.entity.enums.Decision;
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.Date;
+
+public class ValidationItemDTO implements Serializable {
+
+    private Long validationId;
+    private Long documentId;
+    private String documentNumero;
+    private BigDecimal montantTotal;
+    private int niveau;
+    private Decision decision;
+    private String commentaire;
+    private Date dateDecision;
+    private String creeParNom;
+
+    public Long getValidationId() {
+        return validationId;
+    }
+
+    public void setValidationId(Long validationId) {
+        this.validationId = validationId;
+    }
+
+    public Long getDocumentId() {
+        return documentId;
+    }
+
+    public void setDocumentId(Long documentId) {
+        this.documentId = documentId;
+    }
+
+    public String getDocumentNumero() {
+        return documentNumero;
+    }
+
+    public void setDocumentNumero(String documentNumero) {
+        this.documentNumero = documentNumero;
+    }
+
+    public BigDecimal getMontantTotal() {
+        return montantTotal;
+    }
+
+    public void setMontantTotal(BigDecimal montantTotal) {
+        this.montantTotal = montantTotal;
+    }
+
+    public int getNiveau() {
+        return niveau;
+    }
+
+    public void setNiveau(int niveau) {
+        this.niveau = niveau;
+    }
+
+    public Decision getDecision() {
+        return decision;
+    }
+
+    public void setDecision(Decision decision) {
+        this.decision = decision;
+    }
+
+    public String getCommentaire() {
+        return commentaire;
+    }
+
+    public void setCommentaire(String commentaire) {
+        this.commentaire = commentaire;
+    }
+
+    public Date getDateDecision() {
+        return dateDecision;
+    }
+
+    public void setDateDecision(Date dateDecision) {
+        this.dateDecision = dateDecision;
+    }
+
+    public String getCreeParNom() {
+        return creeParNom;
+    }
+
+    public void setCreeParNom(String creeParNom) {
+        this.creeParNom = creeParNom;
+    }
+}

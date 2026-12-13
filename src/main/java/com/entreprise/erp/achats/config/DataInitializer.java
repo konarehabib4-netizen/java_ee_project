@@ -1,10 +1,10 @@
 package com.entreprise.erp.achats.config;
 
-import com.entreprise.erp.achats.entity.Service;
-import com.entreprise.erp.achats.entity.SeuilValidation;
-import com.entreprise.erp.achats.entity.Utilisateur;
-import com.entreprise.erp.achats.entity.enums.Role;
-import com.entreprise.erp.achats.entity.enums.TypeDocument;
+import com.entreprise.erp.achats.utilisateur.entity.Service;
+import com.entreprise.erp.achats.validation.entity.SeuilValidation;
+import com.entreprise.erp.achats.utilisateur.entity.Utilisateur;
+import com.entreprise.erp.achats.commun.entity.enums.Role;
+import com.entreprise.erp.achats.commun.entity.enums.TypeDocument;
 import jakarta.annotation.PostConstruct;
 import jakarta.ejb.Singleton;
 import jakarta.ejb.Startup;
