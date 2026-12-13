@@ -6,10 +6,13 @@ import java.util.List;
 import com.entreprise.erp.achats.admin.utilisateur.controller.SessionController;
 import com.entreprise.erp.achats.admin.validation.entity.Validation;
 import com.entreprise.erp.achats.admin.validation.service.ValidationService;
+import com.entreprise.erp.achats.socle.config.MetierException;
 import com.entreprise.erp.achats.socle.entity.enums.Decision;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.ejb.EJB;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -35,15 +38,24 @@ public class ValidationController implements Serializable {
     }
 
     public void approuver(Long validationId) {
-        validationService.statuer(validationId, Decision.APPROUVE, commentaire,
-                sessionController.getUtilisateurConnecte());
-        enAttente = validationService.listerEnAttente();
+        statuer(validationId, Decision.APPROUVE, "Validation approuvée.");
     }
 
     public void rejeter(Long validationId) {
-        validationService.statuer(validationId, Decision.REJETE, commentaire,
-                sessionController.getUtilisateurConnecte());
-        enAttente = validationService.listerEnAttente();
+        statuer(validationId, Decision.REJETE, "Validation rejetée.");
+    }
+
+    private void statuer(Long validationId, Decision decision, String messageSucces) {
+        FacesContext context = FacesContext.getCurrentInstance();
+        try {
+            validationService.statuer(validationId, decision, commentaire,
+                    sessionController.getUtilisateurConnecte());
+            commentaire = null;
+            enAttente = validationService.listerEnAttente();
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, messageSucces, null));
+        } catch (MetierException e) {
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, e.getMessage(), null));
+        }
     }
 
     public List<Validation> getEnAttente() {

@@ -5,7 +5,7 @@
     <ui:define name="title">Journal d'audit — Mini-ERP Achats</ui:define>
     <ui:define name="content">
         <h2>Journal d'Audit</h2>
-        <p:dataTable value="#{adminController.journaux}" var="j">
+        <p:dataTable value="#{auditController.journaux}" var="j">
             <p:column headerText="Date">#{j.dateAction}</p:column>
             <p:column headerText="Entité">#{j.entite} ##{j.entiteId}</p:column>
             <p:column headerText="Action">#{j.action}</p:column>
