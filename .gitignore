@@ -6,3 +6,6 @@ target/
 .classpath
 .DS_Store
 *.log
+.env
+GUIDE_LEAD.md
+GUIDE_LEAD.pdf

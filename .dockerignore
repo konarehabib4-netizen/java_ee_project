@@ -1,0 +1,10 @@
+.git
+.gitignore
+.settings
+.project
+.classpath
+.DS_Store
+target
+*.pdf
+*.log
+.env

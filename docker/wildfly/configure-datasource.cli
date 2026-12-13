@@ -1,0 +1,23 @@
+embed-server --server-config=standalone.xml --std-out=echo
+
+module add --name=org.postgresql --resources=/tmp/postgresql.jar --dependencies=java.sql,jakarta.transaction.api
+
+/subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql,driver-module-name=org.postgresql,driver-xa-datasource-class-name=org.postgresql.xa.PGXADataSource)
+
+data-source add \
+    --name=MiniErpAchatsDS \
+    --jndi-name=java:jboss/datasources/MiniErpAchatsDS \
+    --driver-name=postgresql \
+    --connection-url=jdbc:postgresql://${env.DB_HOST:db}:${env.DB_PORT:5432}/${env.DB_NAME:mini_erp_achats} \
+    --user-name=${env.DB_USER:erp_user} \
+    --password=${env.DB_PASSWORD:erp_password} \
+    --use-ccm=true \
+    --max-pool-size=20 \
+    --blocking-timeout-wait-millis=5000 \
+    --enabled=true \
+    --validate-on-match=true \
+    --background-validation=false \
+    --valid-connection-checker-class-name=org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLValidConnectionChecker \
+    --exception-sorter-class-name=org.jboss.jca.adapters.jdbc.extensions.postgres.PostgreSQLExceptionSorter
+
+stop-embedded-server
