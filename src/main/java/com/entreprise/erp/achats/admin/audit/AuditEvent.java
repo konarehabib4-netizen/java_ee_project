@@ -1,9 +1,12 @@
 package com.entreprise.erp.achats.admin.audit;
 
-import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
 import java.io.Serializable;
 
+import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
+
 public class AuditEvent implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private final String entite;
     private final Long entiteId;

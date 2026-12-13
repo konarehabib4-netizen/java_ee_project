@@ -1,10 +1,12 @@
 package com.entreprise.erp.achats.admin.audit.repository;
 
+import java.util.List;
+
 import com.entreprise.erp.achats.admin.audit.entity.JournalAudit;
+
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import java.util.List;
 
 @Stateless
 public class AuditRepository {

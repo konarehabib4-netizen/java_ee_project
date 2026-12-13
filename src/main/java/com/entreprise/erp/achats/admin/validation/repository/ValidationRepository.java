@@ -1,13 +1,15 @@
 package com.entreprise.erp.achats.admin.validation.repository;
 
+import java.util.List;
+
 import com.entreprise.erp.achats.admin.validation.entity.SeuilValidation;
 import com.entreprise.erp.achats.admin.validation.entity.Validation;
 import com.entreprise.erp.achats.socle.entity.enums.Decision;
 import com.entreprise.erp.achats.socle.entity.enums.TypeDocument;
+
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import java.util.List;
 
 @Stateless
 public class ValidationRepository {

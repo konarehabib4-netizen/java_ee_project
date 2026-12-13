@@ -1,19 +1,34 @@
 package com.entreprise.erp.achats.finance.facture.entity;
 
-import com.entreprise.erp.achats.achat.commande.entity.BonCommande;
-import com.entreprise.erp.achats.referentiel.fournisseur.entity.Fournisseur;
-import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
-import com.entreprise.erp.achats.socle.entity.enums.StatutFacture;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDate;
+
+import com.entreprise.erp.achats.achat.commande.entity.BonCommande;
+import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
+import com.entreprise.erp.achats.referentiel.fournisseur.entity.Fournisseur;
+import com.entreprise.erp.achats.socle.entity.enums.StatutFacture;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "factures")
 public class Facture implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,12 +39,10 @@ public class Facture implements Serializable {
     private String numeroFournisseur;
 
     @NotNull
-    @Temporal(TemporalType.DATE)
     @Column(nullable = false)
-    private Date dateFacture;
+    private LocalDate dateFacture;
 
-    @Temporal(TemporalType.DATE)
-    private Date dateEcheance;
+    private LocalDate dateEcheance;
 
     @NotNull
     @Column(nullable = false, precision = 18, scale = 2)
@@ -44,8 +57,7 @@ public class Facture implements Serializable {
     @Column(nullable = false, length = 20)
     private StatutFacture statut = StatutFacture.SAISIE;
 
-    @Temporal(TemporalType.DATE)
-    private Date datePaiement;
+    private LocalDate datePaiement;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -81,19 +93,19 @@ public class Facture implements Serializable {
         this.numeroFournisseur = numeroFournisseur;
     }
 
-    public Date getDateFacture() {
+    public LocalDate getDateFacture() {
         return dateFacture;
     }
 
-    public void setDateFacture(Date dateFacture) {
+    public void setDateFacture(LocalDate dateFacture) {
         this.dateFacture = dateFacture;
     }
 
-    public Date getDateEcheance() {
+    public LocalDate getDateEcheance() {
         return dateEcheance;
     }
 
-    public void setDateEcheance(Date dateEcheance) {
+    public void setDateEcheance(LocalDate dateEcheance) {
         this.dateEcheance = dateEcheance;
     }
 
@@ -121,11 +133,11 @@ public class Facture implements Serializable {
         this.statut = statut;
     }
 
-    public Date getDatePaiement() {
+    public LocalDate getDatePaiement() {
         return datePaiement;
     }
 
-    public void setDatePaiement(Date datePaiement) {
+    public void setDatePaiement(LocalDate datePaiement) {
         this.datePaiement = datePaiement;
     }
 

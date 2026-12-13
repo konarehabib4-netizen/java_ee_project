@@ -1,6 +1,5 @@
 package com.entreprise.erp.achats.achat.devis.transformer;
 
-import com.entreprise.erp.achats.achat.devis.entity.Devis;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped

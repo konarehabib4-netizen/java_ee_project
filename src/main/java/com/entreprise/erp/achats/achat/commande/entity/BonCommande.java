@@ -1,22 +1,36 @@
 package com.entreprise.erp.achats.achat.commande.entity;
 
-import com.entreprise.erp.achats.socle.entity.DocumentValidable;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.entreprise.erp.achats.achat.devis.entity.Devis;
 import com.entreprise.erp.achats.referentiel.fournisseur.entity.Fournisseur;
+import com.entreprise.erp.achats.socle.entity.DocumentValidable;
 import com.entreprise.erp.achats.socle.entity.enums.StatutBC;
-import jakarta.persistence.*;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.PrimaryKeyJoinColumn;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 
 @Entity
 @Table(name = "bons_commande")
 @PrimaryKeyJoinColumn(name = "id")
 public class BonCommande extends DocumentValidable {
 
-    @Temporal(TemporalType.DATE)
-    private Date dateLivraisonPrevue;
+    private static final long serialVersionUID = 1L;
+
+    private LocalDate dateLivraisonPrevue;
 
     @NotNull
     @Enumerated(EnumType.STRING)
@@ -36,11 +50,11 @@ public class BonCommande extends DocumentValidable {
     @OneToMany(mappedBy = "bonCommande", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<LigneCommande> lignes = new ArrayList<>();
 
-    public Date getDateLivraisonPrevue() {
+    public LocalDate getDateLivraisonPrevue() {
         return dateLivraisonPrevue;
     }
 
-    public void setDateLivraisonPrevue(Date dateLivraisonPrevue) {
+    public void setDateLivraisonPrevue(LocalDate dateLivraisonPrevue) {
         this.dateLivraisonPrevue = dateLivraisonPrevue;
     }
 

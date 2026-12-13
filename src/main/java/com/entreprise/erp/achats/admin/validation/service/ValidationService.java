@@ -1,21 +1,23 @@
 package com.entreprise.erp.achats.admin.validation.service;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+
 import com.entreprise.erp.achats.admin.audit.AuditEvent;
+import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
+import com.entreprise.erp.achats.admin.validation.entity.SeuilValidation;
+import com.entreprise.erp.achats.admin.validation.entity.Validation;
+import com.entreprise.erp.achats.admin.validation.repository.ValidationRepository;
 import com.entreprise.erp.achats.socle.config.MetierException;
 import com.entreprise.erp.achats.socle.entity.DocumentValidable;
-import com.entreprise.erp.achats.admin.validation.entity.SeuilValidation;
-import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
-import com.entreprise.erp.achats.admin.validation.entity.Validation;
 import com.entreprise.erp.achats.socle.entity.enums.Decision;
 import com.entreprise.erp.achats.socle.entity.enums.TypeDocument;
-import com.entreprise.erp.achats.admin.validation.repository.ValidationRepository;
+
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.event.Event;
 import jakarta.inject.Inject;
-import java.math.BigDecimal;
-import java.util.Date;
-import java.util.List;
 
 @Stateless
 public class ValidationService {
@@ -55,7 +57,7 @@ public class ValidationService {
         }
         v.setDecision(decision);
         v.setCommentaire(commentaire);
-        v.setDateDecision(new Date());
+        v.setDateDecision(LocalDateTime.now());
         v.setValideur(valideur);
         validationRepository.save(v);
 

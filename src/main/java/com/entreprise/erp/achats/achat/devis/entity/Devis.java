@@ -1,20 +1,36 @@
 package com.entreprise.erp.achats.achat.devis.entity;
 
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.entreprise.erp.achats.achat.demande.entity.DemandeAchat;
 import com.entreprise.erp.achats.referentiel.fournisseur.entity.Fournisseur;
 import com.entreprise.erp.achats.socle.entity.enums.StatutDevis;
-import jakarta.persistence.*;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import java.io.Serializable;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 
 @Entity
 @Table(name = "devis")
 public class Devis implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,8 +40,7 @@ public class Devis implements Serializable {
     @Column(nullable = false, unique = true, length = 60)
     private String numero;
 
-    @Temporal(TemporalType.DATE)
-    private Date dateValidite;
+    private LocalDate dateValidite;
 
     @NotNull
     @Column(nullable = false, precision = 18, scale = 2)
@@ -68,11 +83,11 @@ public class Devis implements Serializable {
         this.numero = numero;
     }
 
-    public Date getDateValidite() {
+    public LocalDate getDateValidite() {
         return dateValidite;
     }
 
-    public void setDateValidite(Date dateValidite) {
+    public void setDateValidite(LocalDate dateValidite) {
         this.dateValidite = dateValidite;
     }
 

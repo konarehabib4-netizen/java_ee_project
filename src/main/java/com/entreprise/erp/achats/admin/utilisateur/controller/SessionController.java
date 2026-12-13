@@ -1,18 +1,22 @@
 package com.entreprise.erp.achats.admin.utilisateur.controller;
 
+import java.io.Serializable;
+import java.util.Optional;
+
 import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
 import com.entreprise.erp.achats.admin.utilisateur.service.UtilisateurService;
+
 import jakarta.ejb.EJB;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
-import java.io.Serializable;
-import java.util.Optional;
 
 @Named
 @SessionScoped
 public class SessionController implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @EJB
     private UtilisateurService utilisateurService;

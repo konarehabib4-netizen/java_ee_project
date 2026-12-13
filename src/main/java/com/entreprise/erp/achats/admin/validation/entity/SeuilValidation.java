@@ -1,16 +1,27 @@
 package com.entreprise.erp.achats.admin.validation.entity;
 
-import com.entreprise.erp.achats.socle.entity.enums.Role;
-import com.entreprise.erp.achats.socle.entity.enums.TypeDocument;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.math.BigDecimal;
+
+import com.entreprise.erp.achats.socle.entity.enums.Role;
+import com.entreprise.erp.achats.socle.entity.enums.TypeDocument;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name = "seuils_validation")
 public class SeuilValidation implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

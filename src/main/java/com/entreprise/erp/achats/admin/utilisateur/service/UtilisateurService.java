@@ -1,9 +1,10 @@
 package com.entreprise.erp.achats.admin.utilisateur.service;
 
-import com.entreprise.erp.achats.admin.utilisateur.repository.UtilisateurRepository;
-import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
-import jakarta.ejb.Stateless;
 import java.util.Optional;
+
+import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
+
+import jakarta.ejb.Stateless;
 
 @Stateless
 public class UtilisateurService {

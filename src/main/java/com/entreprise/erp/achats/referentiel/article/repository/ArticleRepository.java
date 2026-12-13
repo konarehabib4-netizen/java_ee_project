@@ -1,6 +1,5 @@
 package com.entreprise.erp.achats.referentiel.article.repository;
 
-import com.entreprise.erp.achats.referentiel.article.entity.Article;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;

@@ -1,6 +1,5 @@
 package com.entreprise.erp.achats.finance.facture.repository;
 
-import com.entreprise.erp.achats.finance.facture.entity.Facture;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;

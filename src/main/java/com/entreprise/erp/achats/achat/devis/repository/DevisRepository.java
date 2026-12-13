@@ -1,6 +1,5 @@
 package com.entreprise.erp.achats.achat.devis.repository;
 
-import com.entreprise.erp.achats.achat.devis.entity.Devis;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;

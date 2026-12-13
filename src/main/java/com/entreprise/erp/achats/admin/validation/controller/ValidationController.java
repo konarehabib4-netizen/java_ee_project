@@ -1,20 +1,24 @@
 package com.entreprise.erp.achats.admin.validation.controller;
 
+import java.io.Serializable;
+import java.util.List;
+
 import com.entreprise.erp.achats.admin.utilisateur.controller.SessionController;
 import com.entreprise.erp.achats.admin.validation.entity.Validation;
-import com.entreprise.erp.achats.socle.entity.enums.Decision;
 import com.entreprise.erp.achats.admin.validation.service.ValidationService;
+import com.entreprise.erp.achats.socle.entity.enums.Decision;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.ejb.EJB;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import java.io.Serializable;
-import java.util.List;
 
 @Named
 @ViewScoped
 public class ValidationController implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @EJB
     private ValidationService validationService;

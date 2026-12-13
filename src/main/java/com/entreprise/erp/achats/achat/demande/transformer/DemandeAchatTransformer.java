@@ -1,6 +1,5 @@
 package com.entreprise.erp.achats.achat.demande.transformer;
 
-import com.entreprise.erp.achats.achat.demande.entity.DemandeAchat;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped

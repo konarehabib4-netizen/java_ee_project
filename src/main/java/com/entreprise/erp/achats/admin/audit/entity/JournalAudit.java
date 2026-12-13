@@ -1,15 +1,27 @@
 package com.entreprise.erp.achats.admin.audit.entity;
 
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
 import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
-import jakarta.persistence.*;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import java.io.Serializable;
-import java.util.Date;
 
 @Entity
 @Table(name = "journal_audit")
 public class JournalAudit implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,9 +40,8 @@ public class JournalAudit implements Serializable {
     private String action;
 
     @NotNull
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(nullable = false)
-    private Date dateAction = new Date();
+    private LocalDateTime dateAction = LocalDateTime.now();
 
     @Column(length = 1000)
     private String details;
@@ -71,11 +82,11 @@ public class JournalAudit implements Serializable {
         this.action = action;
     }
 
-    public Date getDateAction() {
+    public LocalDateTime getDateAction() {
         return dateAction;
     }
 
-    public void setDateAction(Date dateAction) {
+    public void setDateAction(LocalDateTime dateAction) {
         this.dateAction = dateAction;
     }
 

@@ -1,7 +1,5 @@
 package com.entreprise.erp.achats.admin.utilisateur.repository;
 
-import com.entreprise.erp.achats.admin.utilisateur.entity.Service;
-import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;

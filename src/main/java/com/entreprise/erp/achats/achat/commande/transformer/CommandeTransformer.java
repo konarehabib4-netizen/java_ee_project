@@ -1,6 +1,5 @@
 package com.entreprise.erp.achats.achat.commande.transformer;
 
-import com.entreprise.erp.achats.achat.commande.entity.BonCommande;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped

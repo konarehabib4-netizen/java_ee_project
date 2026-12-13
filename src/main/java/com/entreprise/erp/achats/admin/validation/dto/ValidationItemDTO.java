@@ -1,11 +1,14 @@
 package com.entreprise.erp.achats.admin.validation.dto;
 
-import com.entreprise.erp.achats.socle.entity.enums.Decision;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDateTime;
+
+import com.entreprise.erp.achats.socle.entity.enums.Decision;
 
 public class ValidationItemDTO implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private Long validationId;
     private Long documentId;
@@ -14,7 +17,7 @@ public class ValidationItemDTO implements Serializable {
     private int niveau;
     private Decision decision;
     private String commentaire;
-    private Date dateDecision;
+    private LocalDateTime dateDecision;
     private String creeParNom;
 
     public Long getValidationId() {
@@ -73,11 +76,11 @@ public class ValidationItemDTO implements Serializable {
         this.commentaire = commentaire;
     }
 
-    public Date getDateDecision() {
+    public LocalDateTime getDateDecision() {
         return dateDecision;
     }
 
-    public void setDateDecision(Date dateDecision) {
+    public void setDateDecision(LocalDateTime dateDecision) {
         this.dateDecision = dateDecision;
     }
 

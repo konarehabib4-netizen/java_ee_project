@@ -1,17 +1,31 @@
 package com.entreprise.erp.achats.admin.validation.entity;
 
-import com.entreprise.erp.achats.socle.entity.DocumentValidable;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
 import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
+import com.entreprise.erp.achats.socle.entity.DocumentValidable;
 import com.entreprise.erp.achats.socle.entity.enums.Decision;
-import jakarta.persistence.*;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
-import java.io.Serializable;
-import java.util.Date;
 
 @Entity
 @Table(name = "validations")
 public class Validation implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,8 +43,7 @@ public class Validation implements Serializable {
     @Column(length = 500)
     private String commentaire;
 
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date dateDecision;
+    private LocalDateTime dateDecision;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -73,11 +86,11 @@ public class Validation implements Serializable {
         this.commentaire = commentaire;
     }
 
-    public Date getDateDecision() {
+    public LocalDateTime getDateDecision() {
         return dateDecision;
     }
 
-    public void setDateDecision(Date dateDecision) {
+    public void setDateDecision(LocalDateTime dateDecision) {
         this.dateDecision = dateDecision;
     }
 

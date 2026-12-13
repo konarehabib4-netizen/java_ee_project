@@ -1,16 +1,18 @@
 package com.entreprise.erp.achats.socle.config;
 
+import java.math.BigDecimal;
+
 import com.entreprise.erp.achats.admin.utilisateur.entity.Service;
-import com.entreprise.erp.achats.admin.validation.entity.SeuilValidation;
 import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
+import com.entreprise.erp.achats.admin.validation.entity.SeuilValidation;
 import com.entreprise.erp.achats.socle.entity.enums.Role;
 import com.entreprise.erp.achats.socle.entity.enums.TypeDocument;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.ejb.Singleton;
 import jakarta.ejb.Startup;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import java.math.BigDecimal;
 
 @Singleton
 @Startup

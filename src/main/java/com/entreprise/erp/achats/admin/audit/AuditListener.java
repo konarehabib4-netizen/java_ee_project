@@ -1,12 +1,14 @@
 package com.entreprise.erp.achats.admin.audit;
 
+import java.time.LocalDateTime;
+
 import com.entreprise.erp.achats.admin.audit.entity.JournalAudit;
 import com.entreprise.erp.achats.admin.audit.repository.AuditRepository;
+
 import jakarta.ejb.EJB;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
 import jakarta.enterprise.event.TransactionPhase;
-import java.util.Date;
 
 @ApplicationScoped
 public class AuditListener {
@@ -21,7 +23,7 @@ public class AuditListener {
         entry.setAction(event.getAction());
         entry.setDetails(event.getDetails());
         entry.setEffectuePar(event.getUtilisateur());
-        entry.setDateAction(new Date());
+        entry.setDateAction(LocalDateTime.now());
         auditRepository.save(entry);
     }
 }

@@ -1,6 +1,5 @@
 package com.entreprise.erp.achats.finance.facture.transformer;
 
-import com.entreprise.erp.achats.finance.facture.entity.Facture;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped

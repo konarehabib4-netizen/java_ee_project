@@ -1,6 +1,5 @@
 package com.entreprise.erp.achats.logistique.reception.transformer;
 
-import com.entreprise.erp.achats.logistique.reception.entity.Reception;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
