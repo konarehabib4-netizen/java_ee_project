@@ -100,3 +100,15 @@ Ne modifiez que les fichiers de votre module (identifiés par `TODO (<VotrePrén
    ```bash
    docker compose up --build
    ```
+
+---
+
+## 8. Skills Disponibles (`.agent/skills/`)
+
+Tout assistant IA (Claude, Gemini, GPT/Codex, Copilot) doit consulter le `SKILL.md` correspondant à la tâche :
+
+- **Implémenter une fonctionnalité (`F01`..`F11`) :** `.agent/skills/implement-erp-feature/SKILL.md`
+- **Écrire des tests unitaires (`JUnit 5 + Mockito`) :** `.agent/skills/write-unit-tests/SKILL.md`
+- **Revue de code & audit sécurité (OWASP / Jakarta EE) :** `.agent/skills/security-and-code-review/SKILL.md`
+- **Vérifier Docker & déploiement WildFly 35 :** `.agent/skills/docker-and-deployment-check/SKILL.md`
+- **Workflow Git & Pull Request :** `.agent/skills/git-pr-workflow/SKILL.md`
