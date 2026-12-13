@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 import com.entreprise.erp.achats.admin.utilisateur.entity.Service;
 import com.entreprise.erp.achats.admin.utilisateur.entity.Utilisateur;
+import com.entreprise.erp.achats.admin.utilisateur.service.MotDePasseHasher;
 import com.entreprise.erp.achats.admin.validation.entity.SeuilValidation;
 import com.entreprise.erp.achats.socle.entity.enums.Role;
 import com.entreprise.erp.achats.socle.entity.enums.TypeDocument;
@@ -11,6 +12,7 @@ import com.entreprise.erp.achats.socle.entity.enums.TypeDocument;
 import jakarta.annotation.PostConstruct;
 import jakarta.ejb.Singleton;
 import jakarta.ejb.Startup;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
@@ -20,6 +22,9 @@ public class DataInitializer {
 
     @PersistenceContext(unitName = "miniErpAchatsPU")
     private EntityManager em;
+
+    @Inject
+    private MotDePasseHasher motDePasseHasher;
 
     @PostConstruct
     public void init() {
@@ -31,7 +36,7 @@ public class DataInitializer {
             Utilisateur admin = new Utilisateur();
             admin.setNom("Administrateur Système");
             admin.setEmail("admin@entreprise.local");
-            admin.setMotDePasse("admin123");
+            admin.setMotDePasse(motDePasseHasher.hacher("admin123"));
             admin.setRole(Role.ADMINISTRATEUR);
             admin.setActif(true);
             admin.setService(direction);
