@@ -1,0 +1,50 @@
+package com.entreprise.erp.achats.entity;
+
+import com.entreprise.erp.achats.entity.enums.StatutDA;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "demandes_achat")
+@PrimaryKeyJoinColumn(name = "id")
+public class DemandeAchat extends DocumentValidable {
+
+    @NotBlank
+    @Column(nullable = false, length = 500)
+    private String motif;
+
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private StatutDA statut = StatutDA.BROUILLON;
+
+    @OneToMany(mappedBy = "demandeAchat", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<LigneDemande> lignes = new ArrayList<>();
+
+    public String getMotif() {
+        return motif;
+    }
+
+    public void setMotif(String motif) {
+        this.motif = motif;
+    }
+
+    public StatutDA getStatut() {
+        return statut;
+    }
+
+    public void setStatut(StatutDA statut) {
+        this.statut = statut;
+    }
+
+    public List<LigneDemande> getLignes() {
+        return lignes;
+    }
+
+    public void setLignes(List<LigneDemande> lignes) {
+        this.lignes = lignes;
+    }
+}

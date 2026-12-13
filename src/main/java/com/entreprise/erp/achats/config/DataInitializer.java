@@ -1,0 +1,62 @@
+package com.entreprise.erp.achats.config;
+
+import com.entreprise.erp.achats.entity.Service;
+import com.entreprise.erp.achats.entity.SeuilValidation;
+import com.entreprise.erp.achats.entity.Utilisateur;
+import com.entreprise.erp.achats.entity.enums.Role;
+import com.entreprise.erp.achats.entity.enums.TypeDocument;
+import jakarta.annotation.PostConstruct;
+import jakarta.ejb.Singleton;
+import jakarta.ejb.Startup;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import java.math.BigDecimal;
+
+@Singleton
+@Startup
+public class DataInitializer {
+
+    @PersistenceContext(unitName = "miniErpAchatsPU")
+    private EntityManager em;
+
+    @PostConstruct
+    public void init() {
+        Long userCount = em.createQuery("SELECT COUNT(u) FROM Utilisateur u", Long.class).getSingleResult();
+        if (userCount == 0L) {
+            Service direction = new Service("Direction Générale");
+            em.persist(direction);
+
+            Utilisateur admin = new Utilisateur();
+            admin.setNom("Administrateur Système");
+            admin.setEmail("admin@entreprise.local");
+            admin.setMotDePasse("admin123");
+            admin.setRole(Role.ADMINISTRATEUR);
+            admin.setActif(true);
+            admin.setService(direction);
+            em.persist(admin);
+        }
+
+        Long seuilCount = em.createQuery("SELECT COUNT(s) FROM SeuilValidation s", Long.class).getSingleResult();
+        if (seuilCount == 0L) {
+            initDefaultSeuils(TypeDocument.DEMANDE_ACHAT);
+            initDefaultSeuils(TypeDocument.BON_COMMANDE);
+        }
+    }
+
+    private void initDefaultSeuils(TypeDocument type) {
+        createSeuil(type, BigDecimal.ZERO, new BigDecimal("99999.99"), 1, Role.CHEF_SERVICE, 1);
+        createSeuil(type, new BigDecimal("100000.00"), new BigDecimal("1000000.00"), 2, Role.DAF, 2);
+        createSeuil(type, new BigDecimal("1000000.01"), null, 3, Role.DG, 3);
+    }
+
+    private void createSeuil(TypeDocument type, BigDecimal min, BigDecimal max, int niveau, Role role, int nbDevis) {
+        SeuilValidation s = new SeuilValidation();
+        s.setTypeDocument(type);
+        s.setMontantMin(min);
+        s.setMontantMax(max);
+        s.setNiveau(niveau);
+        s.setRoleRequis(role);
+        s.setNbDevisMinimum(nbDevis);
+        em.persist(s);
+    }
+}

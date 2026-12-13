@@ -1,0 +1,26 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui">
+    <ui:define name="title">File À Valider — Mini-ERP Achats</ui:define>
+    <ui:define name="content">
+        <h2>File « À Valider »</h2>
+        <h:form>
+            <div style="margin-bottom: 1rem;">
+                <p:outputLabel for="commentaire" value="Commentaire (obligatoire en cas de rejet) : "/>
+                <p:inputText id="commentaire" value="#{validationController.commentaire}" style="width: 320px;"/>
+            </div>
+            <p:dataTable value="#{validationController.enAttente}" var="v">
+                <p:column headerText="Document">#{v.document.numero}</p:column>
+                <p:column headerText="Niveau">N#{v.niveau}</p:column>
+                <p:column headerText="Montant (FCFA)">#{v.document.montantTotal}</p:column>
+                <p:column headerText="Décision">#{v.decision}</p:column>
+                <p:column headerText="Actions">
+                    <p:commandButton value="Approuver" action="#{validationController.approuver(v.id)}" update="@form"/>
+                    <p:commandButton value="Rejeter" action="#{validationController.rejeter(v.id)}" update="@form" style="margin-left: 0.5rem;"/>
+                </p:column>
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>

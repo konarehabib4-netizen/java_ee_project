@@ -1,0 +1,41 @@
+package com.entreprise.erp.achats.audit;
+
+import com.entreprise.erp.achats.entity.Utilisateur;
+import java.io.Serializable;
+
+public class AuditEvent implements Serializable {
+
+    private final String entite;
+    private final Long entiteId;
+    private final String action;
+    private final String details;
+    private final Utilisateur utilisateur;
+
+    public AuditEvent(String entite, Long entiteId, String action, String details, Utilisateur utilisateur) {
+        this.entite = entite;
+        this.entiteId = entiteId;
+        this.action = action;
+        this.details = details;
+        this.utilisateur = utilisateur;
+    }
+
+    public String getEntite() {
+        return entite;
+    }
+
+    public Long getEntiteId() {
+        return entiteId;
+    }
+
+    public String getAction() {
+        return action;
+    }
+
+    public String getDetails() {
+        return details;
+    }
+
+    public Utilisateur getUtilisateur() {
+        return utilisateur;
+    }
+}

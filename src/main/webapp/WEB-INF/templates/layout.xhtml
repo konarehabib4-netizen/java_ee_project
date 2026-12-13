@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title><ui:insert name="title">Mini-ERP Achats</ui:insert></title>
+    <h:outputStylesheet library="css" name="app.css"/>
+</h:head>
+<h:body>
+    <header class="app-header">
+        <strong>Mini-ERP Achats &amp; Fournisseurs (P2P)</strong>
+        <h:form rendered="#{sessionController.connecte}">
+            <span>#{sessionController.utilisateurConnecte.nom} (#{sessionController.utilisateurConnecte.role})</span>
+            <p:commandButton value="Déconnexion" action="#{sessionController.seDeconnecter}" ajax="false" style="margin-left: 1rem;"/>
+        </h:form>
+    </header>
+
+    <div class="app-container">
+        <nav class="app-sidebar">
+            <h:link outcome="/dashboard" value="Tableau de bord"/>
+            <h:link outcome="/pages/achat/demandes" value="Demandes d'achat"/>
+            <h:link outcome="/pages/validation/a-valider" value="File À Valider"/>
+            <h:link outcome="/pages/achat/devis-comparatif" value="Devis &amp; Comparatif"/>
+            <h:link outcome="/pages/achat/commandes" value="Bons de commande"/>
+            <h:link outcome="/pages/logistique/receptions" value="Réceptions"/>
+            <h:link outcome="/pages/finance/factures" value="Factures &amp; Règlements"/>
+            <h:link outcome="/pages/referentiel/fournisseurs" value="Fournisseurs"/>
+            <h:link outcome="/pages/referentiel/articles" value="Articles"/>
+            <h:link outcome="/pages/admin/utilisateurs" value="Utilisateurs"/>
+            <h:link outcome="/pages/admin/seuils" value="Seuils de validation"/>
+            <h:link outcome="/pages/admin/audit" value="Journal d'audit"/>
+        </nav>
+
+        <main class="app-content">
+            <p:messages id="globalMessages" showDetail="true" closable="true"/>
+            <ui:insert name="content"/>
+        </main>
+    </div>
+</h:body>
+</html>

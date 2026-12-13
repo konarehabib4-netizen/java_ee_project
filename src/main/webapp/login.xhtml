@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Connexion — Mini-ERP Achats</title>
+    <h:outputStylesheet library="css" name="app.css"/>
+</h:head>
+<h:body>
+    <div style="max-width: 400px; margin: 5rem auto;">
+        <p:panel header="Connexion Mini-ERP Achats">
+            <h:form>
+                <p:messages showDetail="false" closable="true"/>
+                <div style="margin-bottom: 1rem;">
+                    <p:outputLabel for="email" value="Email"/>
+                    <p:inputText id="email" value="#{sessionController.email}" required="true" style="width: 100%;"/>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <p:outputLabel for="mdp" value="Mot de passe"/>
+                    <p:password id="mdp" value="#{sessionController.motDePasse}" required="true" style="width: 100%;"/>
+                </div>
+                <p:commandButton value="Se connecter" action="#{sessionController.seConnecter}" ajax="false" style="width: 100%;"/>
+            </h:form>
+        </p:panel>
+    </div>
+</h:body>
+</html>
